@@ -26,4 +26,6 @@ python -m http.server 8000 --directory docs
 
 在浏览器打开 `http://localhost:8000/`。GitHub Pages 从 `main` 分支的 `/docs` 目录发布。第三方组件和词库的许可说明见 [docs/lib](docs/lib/)。
 
+首页直接显示学科和常用入口。打开详细课程、题库或搜索时，浏览器才会下载完整的课程数据和学习工具。修改首页模板、样式、课程内容或脚本后，在仓库目录运行 `node scripts/build-site.mjs`，再提交生成的 `docs/index.html` 和 `docs/assets/`。
+
 教材用于组织知识点和定位练习。本站提供辅助讲解与训练，教材原书和外部真题请访问相应来源。

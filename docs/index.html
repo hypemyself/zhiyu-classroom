@@ -1,31 +1,336 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="知屿课堂提供计算机专业六科自学课程。按教材读代码案例，推导高数公式，练习英语四级和六级。进度保存在本机。">
-<title>知屿课堂 · 学习首页</title><link rel="icon" href="img/mark.svg">
-<link rel="preload" href="img/campus.png" as="image">
-<link rel="stylesheet" href="lib/katex.min.css"><link rel="stylesheet" href="lib/github-dark.min.css"><link rel="stylesheet" href="style.css">
-<script defer src="lib/lucide.min.js"></script><script defer src="lib/katex.min.js"></script><script defer src="lib/highlight.min.js"></script>
-<link rel="stylesheet" href="v2.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="dictate.css"><link rel="stylesheet" href="campus21.css"><link rel="stylesheet" href="plot7a.css"><link rel="stylesheet" href="plot7b.css"><link rel="stylesheet" href="tongji7.css">
-<script defer src="app.js"></script><script defer src="exam.js"></script><script defer src="guide.js"></script><script defer src="lab.js"></script><script defer src="extra.js"></script><script defer src="study.js"></script><script defer src="words.js"></script><script defer src="plot7a.js"></script><script defer src="plot7b.js"></script><script defer src="tongji7.js"></script>
-<link rel="stylesheet" href="campus3.css"><link rel="stylesheet" href="workshop.css"><link rel="stylesheet" href="wordplus.css"><script defer src="wordplus.js"></script>
-<script defer src="practice.js"></script><script defer src="spatial.js"></script>
-<script defer src="workshop.js"></script><script defer src="campus3.js"></script>
-<link rel="stylesheet" href="eighth.css"><script defer src="eighth.js"></script>
-<link rel="stylesheet" href="bookcase.css">
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="知屿课堂提供计算机专业六科自学课程。按教材读代码案例，推导高数公式，练习英语四级和六级。进度保存在本机。">
+  <title>知屿课堂 · 学习首页</title>
+  <link rel="icon" href="img/mark.svg">
+  <link rel="stylesheet" href="assets/site.css?v=f51b9f09ea04">
 </head>
 <body>
-<header><div class="wrap top">
-<a class="logo" href="#/"><img src="img/mark.svg" alt="">知屿课堂</a>
-<nav aria-label="主导航">
-<a href="#/" id="home">首页</a><a id="books" aria-label="全部课程" data-compact="课程" href="#/books">全部课程</a><a id="words" aria-label="背词中心" data-compact="背词" href="#/words">背词中心</a><a id="exam" aria-label="四六级训练" data-compact="四六级" href="#/exam">四六级训练</a><a id="practice" href="#/practice">高数题库</a><a id="guide" aria-label="知识速查" data-compact="速查" href="#/guide">知识速查</a><a id="history" aria-label="学习中心" data-compact="我的" href="#/history">学习中心</a>
-</nav>
-<div class="tools"><button class="search" aria-label="搜索课程、知识点" data-act="search"><i data-lucide="search"></i><span>搜索课程、知识点</span><kbd>Ctrl K</kbd></button>
-<button class="icon" aria-label="切换深浅主题" title="切换深浅主题" data-act="theme"><i data-lucide="moon"></i></button>
-<a class="profile" aria-label="我的学习记录与备份" title="我的学习记录与备份" href="#/history"></a>
-</div></div></header>
-<div id="warning" role="alert"></div>
-<main id="app" class="wrap"><noscript>请在浏览器中允许 JavaScript 以打开课程。</noscript></main>
-<div id="reader-progress"></div><div id="picktools" hidden></div><footer class="wrap"><span>知屿课堂</span><a href="#/history/backup">进度与备份</a><a href="#/about">学习指南与资料来源</a></footer>
-<dialog id="modal"></dialog><div id="toast" role="status"></div>
-</body></html>
+  <header><div class="wrap top">
+    <a class="logo" href="#/"><img src="img/mark.svg" alt="" width="34" height="34">知屿课堂</a>
+    <nav aria-label="主导航">
+      <a href="#/" id="home" class="active">首页</a>
+      <a id="books" aria-label="全部课程" data-compact="课程" href="#/books">全部课程</a>
+      <a id="words" aria-label="背词中心" data-compact="背词" href="#/words">背词中心</a>
+      <a id="exam" aria-label="四六级训练" data-compact="四六级" href="#/exam">四六级训练</a>
+      <a id="practice" href="#/practice">高数题库</a>
+      <a id="guide" aria-label="知识速查" data-compact="速查" href="#/guide">知识速查</a>
+      <a id="history" aria-label="学习中心" data-compact="我的" href="#/history">学习中心</a>
+    </nav>
+    <div class="tools">
+      <button class="search" aria-label="搜索课程、知识点" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg><span>搜索课程、知识点</span><kbd>Ctrl K</kbd></button>
+      <button class="icon" aria-label="切换深浅主题" title="切换深浅主题" data-act="theme"><span aria-hidden="true">☾</span></button>
+      <a class="profile" aria-label="我的学习记录与备份" title="我的学习记录与备份" href="#/history"></a>
+    </div>
+  </div></header>
+  <div id="warning" role="alert"></div>
+  <main id="app" class="wrap">
+    <section class="hero">
+  <div class="date" id="start-date">知屿课堂 · 自学空间</div>
+  <h1 id="start-title">今天，想学点<span>什么？</span></h1>
+  <p id="start-caption">6 个学科，19 门课程。选一本书，按自己的节奏学。</p>
+  <div class="row start-actions">
+    <a class="btn primary" id="start-primary" href="#/books">浏览全部课程</a>
+    <a class="btn start-resume" id="start-resume" href="#/history" hidden>继续学习</a>
+  </div>
+</section>
+<div class="bar"><h2>常用入口</h2></div>
+<section class="panel c-day start-shortcuts" aria-label="常用入口">
+  <a href="#/book/tj8"><small>高等数学</small><strong>同济第八版课程</strong></a>
+  <a href="#/practice/edition/8"><small>章节与答案解析</small><strong>高数第八版题库</strong></a>
+  <a href="#/words"><small>分批背诵与复习</small><strong>每日背词</strong></a>
+  <a href="#/exam"><small>听力、阅读与写作</small><strong>四六级训练</strong></a>
+</section>
+<div class="bar">
+  <h2>学科专区</h2>
+  <div class="switch">
+    <button data-act="grid" class="picked" title="卡片视图" aria-label="卡片视图">▦</button>
+    <button data-act="list" title="列表视图" aria-label="列表视图">☰</button>
+  </div>
+</div>
+<section class="grid areas" aria-label="六个学科">
+  <a class="area" href="#/books/python" style="--accent:#297ed1;--pale:#e7f3ff">
+    <div class="row"><span class="badge"><img src="img/python.svg" alt="" width="36" height="36"></span><div><h3>Python</h3><small>4 门课程</small></div></div>
+    <p>从基础语法到自动化与项目实战</p>
+  </a>
+  <a class="area" href="#/books/java" style="--accent:#ed7640;--pale:#fff0e6">
+    <div class="row"><span class="badge"><img src="img/java.svg" alt="" width="36" height="36"></span><div><h3>Java</h3><small>3 门课程</small></div></div>
+    <p>面向对象、集合框架与并发编程</p>
+  </a>
+  <a class="area" href="#/books/c" style="--accent:#7564cb;--pale:#efedff">
+    <div class="row"><span class="badge"><img src="img/c-lang.svg" alt="" width="36" height="36"></span><div><h3>C 语言</h3><small>5 门课程</small></div></div>
+    <p>指针、内存管理与底层逻辑</p>
+  </a>
+  <a class="area" href="#/books/cpp" style="--accent:#3070bf;--pale:#e5f0ff">
+    <div class="row"><span class="badge"><img src="img/cplusplus.svg" alt="" width="36" height="36"></span><div><h3>C++</h3><small>3 门课程</small></div></div>
+    <p>类与对象、泛型编程与标准库</p>
+  </a>
+  <a class="area" href="#/books/math" style="--accent:#0b987c;--pale:#dff7ed">
+    <div class="row"><span class="badge"><em>∫</em><i>x</i></span><div><h3>高等数学</h3><small>2 门课程</small></div></div>
+    <p>同济上下册精讲、空间图解与课后巩固</p>
+  </a>
+  <a class="area" href="#/books/english" style="--accent:#cc8620;--pale:#fff1d2">
+    <div class="row"><span class="badge"><strong>Aa</strong></span><div><h3>英语四六级</h3><small>2 门课程</small></div></div>
+    <p>听力、读写、历年真题与模拟训练</p>
+  </a>
+</section>
+    <noscript><p>请在浏览器中允许 JavaScript 以打开详细课程。</p></noscript>
+  </main>
+  <div id="start-status" class="wrap" hidden>
+    <section class="panel intro" aria-live="polite">
+      <h1>打开学习内容</h1>
+      <p>正在读取课程资料…</p>
+      <button id="start-retry" class="btn primary" hidden>重试</button>
+      <a class="btn" href="#/">返回首页</a>
+    </section>
+    <section id="start-catalog" aria-label="课程目录" hidden>
+      <div class="tabs" aria-label="按学科筛选">
+        <a href="#/books" data-course-tab="">全部</a>
+        <a href="#/books/python" data-course-tab="python">Python</a>
+        <a href="#/books/java" data-course-tab="java">Java</a>
+        <a href="#/books/c" data-course-tab="c">C 语言</a>
+        <a href="#/books/cpp" data-course-tab="cpp">C++</a>
+        <a href="#/books/math" data-course-tab="math">高等数学</a>
+        <a href="#/books/english" data-course-tab="english">英语四六级</a>
+      </div>
+      <div class="grid books"><article class="book panel start-book" data-course-subject="python">
+      <div><small>Python · 第 3 版</small><h3><a href="#/book/crash">Python 编程：从入门到实践</a></h3></div>
+      <p>从一行能运行的程序开始，逐步读懂游戏循环、数据图和 Django 网站。</p><div class="space"></div>
+      <a class="btn" href="#/book/crash">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="python">
+      <div><small>Python · 第 2 版</small><h3><a href="#/book/fluent">流畅的 Python</a></h3></div>
+      <p>用 Python 3.10 及以上版本理解对象协议、类型系统、并发与元编程。</p><div class="space"></div>
+      <a class="btn" href="#/book/fluent">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="python">
+      <div><small>Python · 第 3 版</small><h3><a href="#/book/think">Think Python</a></h3></div>
+      <p>通过拆解问题、表达假设与检验结果，练习计算思维。</p><div class="space"></div>
+      <a class="btn" href="#/book/think">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="python">
+      <div><small>Python · 第 3 版</small><h3><a href="#/book/automate">Automate the Boring Stuff with Python</a></h3></div>
+      <p>从清洗文本到整理表格，学会把重复工作交给脚本。</p><div class="space"></div>
+      <a class="btn" href="#/book/automate">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="java">
+      <div><small>Java · 第 12 版 · 卷 I、II</small><h3><a href="#/book/corejava">Java 核心技术</a></h3></div>
+      <p>以 Java 17 为基础，从语言结构、对象和集合一路学到流、模块与本地方法。</p><div class="space"></div>
+      <a class="btn" href="#/book/corejava">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="java">
+      <div><small>Java · 第 3 版</small><h3><a href="#/book/effectivejava">Effective Java</a></h3></div>
+      <p>以 90 条设计建议为线索，用 Java 17 的实际例子练习 API 设计与代码审查。</p><div class="space"></div>
+      <a class="btn" href="#/book/effectivejava">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="java">
+      <div><small>Java · 9.0 · JavaFX 版</small><h3><a href="#/book/javanotes">Introduction to Programming Using Java</a></h3></div>
+      <p>面向第一次接触编程的读者，用 Java 17 追踪数据、搭建小程序，再理解事件、递归和多线程。</p><div class="space"></div>
+      <a class="btn" href="#/book/javanotes">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="c">
+      <div><small>C 语言 · 第 2 版 · K&amp;R</small><h3><a href="#/book/kr">C 程序设计语言</a></h3></div>
+      <p>用小型文本工具串起控制流、函数、指针和文件。案例采用现代 C 的显式声明，最后一章需 POSIX 环境。</p><div class="space"></div>
+      <a class="btn" href="#/book/kr">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="c">
+      <div><small>C 语言 · 第 6 版</small><h3><a href="#/book/primerplus">C Primer Plus</a></h3></div>
+      <p>以 C11 为基础，从编译和输出走到文件、位操作与数据结构。每次先手算结果，再核对解释。</p><div class="space"></div>
+      <a class="btn" href="#/book/primerplus">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="c">
+      <div><small>C 语言 · 原书第 1 版</small><h3><a href="#/book/pointers">C 和指针</a></h3></div>
+      <p>沿着对象、地址、所有权三条线索，读懂数组、链表和函数指针。示例使用现代 C 声明。</p><div class="space"></div>
+      <a class="btn" href="#/book/pointers">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="c">
+      <div><small>C 语言 · 第 3 版 · C23</small><h3><a href="#/book/modern">Modern C</a></h3></div>
+      <p>训练可移植的接口、存储和并发思维。涉及 C23、线程、原子操作的示例需工具链和库支持。</p><div class="space"></div>
+      <a class="btn" href="#/book/modern">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="c">
+      <div><small>C 语言 · 第 1 卷 · v1.1.2</small><h3><a href="#/book/beej">Beej’s Guide to C Programming</a></h3></div>
+      <p>从通俗示例切入 C，逐步理解字符、内存、运行环境和并发。以支持相关可选组件的 C11 或更新环境为准。</p><div class="space"></div>
+      <a class="btn" href="#/book/beej">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="cpp">
+      <div><small>C++ · 第 5 版</small><h3><a href="#/book/primer">C++ Primer</a></h3></div>
+      <p>以 C++11 为基础，循序学习标准库、类、模板与对象生命周期。先看类型，再推演状态变化。</p><div class="space"></div>
+      <a class="btn" href="#/book/primer">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="cpp">
+      <div><small>C++ · 第 3 版</small><h3><a href="#/book/effective">Effective C++</a></h3></div>
+      <p>按 55 条建议逐个分析接口、资源、模板和内存分配。保留原书的问题脉络，以 C++20 示例说明现代写法。</p><div class="space"></div>
+      <a class="btn" href="#/book/effective">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="cpp">
+      <div><small>C++ · 在线版 · 2026-12-30 目录</small><h3><a href="#/book/learn">LearnCpp</a></h3></div>
+      <p>从零追踪一个 C++ 程序如何构建、执行和处理数据。以 C++20 演示，含可选专题 O、F 与附录 A 至 D，D 仅供旧文对照。</p><div class="space"></div>
+      <a class="btn" href="#/book/learn">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="math">
+      <div><small>高等数学 · 第八版 · 上下册</small><h3><a href="#/book/tj8">同济大学《高等数学》</a></h3></div>
+      <p>从极限与变化率学到空间积分和级数。沿着定义、计算与应用三条线，训练推导公式和检查结果的能力。</p><div class="space"></div>
+      <a class="btn" href="#/book/tj8">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="math">
+      <div><small>高等数学 · 修订版</small><h3><a href="#/book/princeton">普林斯顿微积分读本</a></h3></div>
+      <p>从读图和选方法入手，学习一元微积分。每章用一个关键问题串起推理，配有独立的例题和纸笔练习。</p><div class="space"></div>
+      <a class="btn" href="#/book/princeton">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="english">
+      <div><small>英语四六级 · CET-4 系统课</small><h3><a href="#/book/cet4">大学英语四级</a></h3></div>
+      <p>打牢高频词和句型基础，精听新闻与长对话，练习快速定位和校园应用写作。</p><div class="space"></div>
+      <a class="btn" href="#/book/cet4">课程目录</a>
+    </article>
+<article class="book panel start-book" data-course-subject="english">
+      <div><small>英语四六级 · CET-6 系统课</small><h3><a href="#/book/cet6">大学英语六级</a></h3></div>
+      <p>精读复杂论证，听懂讲座中的转折与例证，训练观点写作和段落翻译。</p><div class="space"></div>
+      <a class="btn" href="#/book/cet6">课程目录</a>
+    </article></div>
+    </section>
+  </div>
+  <div id="reader-progress"></div><div id="picktools" hidden></div>
+  <footer class="wrap"><span>知屿课堂</span><a href="#/history/backup">进度与备份</a><a href="#/about">学习指南与资料来源</a></footer>
+  <dialog id="modal"></dialog><div id="toast" role="status"></div>
+  <script>(() => {
+  const readLocal = key => localStorage.getItem('zhiyu.campus.learning' + key);
+  const home = document.getElementById('app');
+  const status = document.getElementById('start-status');
+  const retry = document.getElementById('start-retry');
+  const catalog = document.getElementById('start-catalog');
+  const themeButton = document.querySelector('[data-act="theme"]');
+  const actions = new AbortController();
+  const options = {signal:actions.signal};
+  const titles = {books:'课程目录',book:'课程目录',read:'课程讲解',practice:'高数题库',words:'背词中心',exam:'四六级训练',history:'学习中心',guide:'知识速查',about:'学习指南'};
+  let loading, script, pendingAction;
+
+  function useTheme(dark) {
+    document.documentElement.classList.toggle('night',dark);
+    themeButton.querySelector('span').textContent=dark?'☀':'☾';
+  }
+
+  function useLayout(list) {
+    home.querySelector('.areas')?.classList.toggle('linear',list);
+    for(const button of home.querySelectorAll('.switch button')) {
+      button.classList.toggle('picked',button.dataset.act===(list?'list':'grid'));
+    }
+  }
+
+  document.getElementById('start-date').textContent=new Intl.DateTimeFormat('zh-CN',{
+    month:'long',day:'numeric',weekday:'long'
+  }).format(new Date());
+  try {
+    useTheme(readLocal('.dark')==='true');
+    useLayout(readLocal('.layout')==='list');
+    const saved=JSON.parse(readLocal('')||'null');
+    const recent=Object.values(saved?.seen||{}).filter(item=>
+      typeof item?.key==='string'&&/^[a-z0-9_.%/-]+$/i.test(item.key)
+    ).sort((a,b)=>b.time-a.time)[0];
+    if(recent){
+      const resume=document.getElementById('start-resume');
+      resume.href='#/read/'+recent.key;
+      resume.hidden=false;
+    }
+  } catch {}
+
+  function showStatus(title, error=false) {
+    const [page,subject='']=location.hash.slice(2).split('/');
+    status.hidden=false;
+    catalog.hidden=page!=='books';
+    if(!catalog.hidden){
+      const category=Array.from(catalog.querySelectorAll('[data-course-tab]')).some(tab=>tab.dataset.courseTab===subject)?subject:'';
+      for(const tab of catalog.querySelectorAll('[data-course-tab]')){
+        tab.classList.toggle('on',tab.dataset.courseTab===category);
+      }
+      for(const book of catalog.querySelectorAll('[data-course-subject]')){
+        book.hidden=Boolean(category&&book.dataset.courseSubject!==category);
+      }
+    }
+    status.querySelector('h1').textContent=title;
+    status.querySelector('p').textContent=error?'课程资料暂时没有加载成功。可以重试，或返回首页。':'正在读取课程资料…';
+    retry.hidden=!error;
+  }
+
+  function start(label) {
+    if (loading) {
+      home.hidden=true;
+      showStatus(label);
+      return;
+    }
+    home.hidden=true;
+    showStatus(label);
+    // Start transferring content and scripts together.
+    window.zhiyuBootData=fetch('assets/courses.json?v=d10acf15d605')
+      .then(response=>{if(!response.ok)throw Error('课程数据 '+response.status);return response.json()});
+    window.zhiyuBootData.catch(()=>{});
+    loading=window.zhiyuStartApp?Promise.resolve():new Promise((resolve,reject)=>{
+      script=document.createElement('script');
+      script.src='assets/site.js?v=4413810aadb9';
+      script.onload=()=>window.zhiyuStartApp?resolve():reject(Error('学习工具没有加载成功'));
+      script.onerror=()=>reject(Error('学习工具没有加载成功'));
+      document.head.append(script);
+    });
+    Promise.all([loading,window.zhiyuBootData]).then(async()=>{
+      const focusHref=catalog.contains(document.activeElement)?document.activeElement.getAttribute('href'):null;
+      home.hidden=false;
+      await window.zhiyuStartApp();
+      actions.abort();
+      status.hidden=true;
+      if(focusHref){
+        Array.from(home.querySelectorAll('a')).find(link=>link.getAttribute('href')===focusHref)?.focus({preventScroll:true});
+      }
+      if(pendingAction==='search') document.querySelector('[data-act="search"]').click();
+    }).catch(error=>{
+      console.error(error);
+      loading=null;
+      if(!window.zhiyuStartApp)script?.remove();
+      if(location.hash.slice(2)||pendingAction){
+        home.hidden=true;
+        showStatus(label,true);
+      }
+    });
+  }
+
+  function followHash() {
+    const page=location.hash.slice(2).split('/')[0];
+    if(page)start(titles[page]||'打开学习内容');
+    else {status.hidden=true;home.hidden=false;}
+  }
+  function search() {
+    pendingAction='search';
+    start('搜索课程与知识点');
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    const action=button.dataset.act;
+    if(action==='search'){event.stopImmediatePropagation();search();}
+    if(action==='theme'&&themeButton.querySelector('span')){
+      event.stopImmediatePropagation();
+      const dark=!document.documentElement.classList.contains('night');
+      useTheme(dark);
+      try{localStorage.setItem('zhiyu.campus.learning.dark',String(dark));}catch{}
+    }
+    if(action==='grid'||action==='list'){
+      event.stopImmediatePropagation();
+      useLayout(action==='list');
+      try{localStorage.setItem('zhiyu.campus.learning.layout',action);}catch{}
+    }
+  },{...options,capture:true});
+  document.addEventListener('keydown',event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      search();
+    }
+  },{...options,capture:true});
+  retry.addEventListener('click',()=>start(status.querySelector('h1').textContent),options);
+  window.addEventListener('hashchange',followHash,options);
+  followHash();
+})();</script>
+</body>
+</html>

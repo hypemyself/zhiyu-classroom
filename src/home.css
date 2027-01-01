@@ -1,0 +1,7 @@
+#app[hidden],#start-status[hidden],#start-retry[hidden],#start-catalog[hidden],#start-catalog [hidden],.start-resume[hidden]{display:none!important}
+#start-status{min-height:52vh;padding-top:24px}
+.start-book h3 a:focus-visible{outline:2px solid var(--green,#109480);outline-offset:3px}
+.start-actions{flex-wrap:wrap;gap:.6rem}
+.start-shortcuts a strong{font-size:clamp(.86rem,1.6vw,1.04rem)}
+.start-shortcuts a:hover{background:var(--paper,var(--pale))}
+.start-shortcuts a:focus-visible,.start-actions a:focus-visible{outline:2px solid var(--mint,#109480);outline-offset:2px}

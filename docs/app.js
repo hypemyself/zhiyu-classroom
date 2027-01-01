@@ -12,6 +12,7 @@ const subjects=[
  ['english','英语四六级','听力、读写、历年真题与模拟训练',2,'#cc8620','#fff1d2']
 ].map(([id,title,desc,count,color,bg,img])=>({id,title,desc,count,color,bg,img,books:[]}));
 const byId=new Map(),lessons=new Map(),S=id=>subjects.find(s=>s.id===id),KEY='zhiyu.campus.learning',brand='知屿课堂';
+const isBackupSite=site=>site===brand||site==='知屿学堂';
 const newStudy=()=>({notes:[],tasks:[],days:{},vocab:{},prefs:{},corrected:[]});
 const blank=()=>({site:brand,version:2,done:{},seen:{},papers:[],marks:[],study:newStudy()});
 let practiceJump=null,explicitKey='',data=blank(),lastRaw=null,blocked=false,missing=[],sectionView=null,timer=0,noticeTimer;
@@ -23,14 +24,17 @@ function persist(d=data){
  }catch{warn('本机存储不可用或空间不足，本次更改可能未保存。请导出备份。');return false}
 }
 function theme(dark){document.documentElement.classList.toggle('night',dark);$('[data-act=theme]').innerHTML=icon(dark?'sun':'moon',21);icons()}
-try{theme(localStorage.getItem(KEY+'.dark')==='true');lastRaw=localStorage.getItem(KEY);if(lastRaw){let d=JSON.parse(lastRaw);if(d.site!==brand||![1,2].includes(d.version)||!d.seen||!d.done||!d.papers||!d.marks)throw Error();data=d}}
+try{theme(localStorage.getItem(KEY+'.dark')==='true');lastRaw=localStorage.getItem(KEY);if(lastRaw){let d=JSON.parse(lastRaw);if(!isBackupSite(d.site)||![1,2].includes(d.version)||!d.seen||!d.done||!d.papers||!d.marks)throw Error();data=d}}
 catch{blocked=true;warn('本机记录无法读取，已停止写入，原数据将保留。')}
 const fmtTime=t=>new Date(t).toLocaleString('zh-CN',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 const aliases=new Map();
 function normalize(d){
  const replace=k=>aliases.get(k)||k;
  if(!d||!d.done||!d.seen||!Array.isArray(d.marks)||Array.isArray(d.done)||typeof d.done!=='object')return d;
- if(d.site===brand&&d.version===1){d.version=2;d.study=newStudy()}
+ if(isBackupSite(d.site)){
+  d.site=brand;
+  if(d.version===1){d.version=2;d.study=newStudy()}
+ }
  d.done=Object.fromEntries(Object.entries(d.done).map(([k,v])=>[replace(k),v]));
  for(const rec of Object.values(d.seen))if(rec)rec.key=replace(rec.key);
  d.marks=d.marks.map(replace);return d
@@ -218,7 +222,10 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()});
 history.scrollRestoration='manual';
 async function init(){
- icons();const all=await Promise.all([...subjects.map(s=>s.id),'e8a','e8b','e8c','e8d','pickA','pickB','pickC','pickD','teachA','teachB','teachC','teachD','lower','tasksA','tasksB','tasksC','plus8','tongji7','papers'].map(async id=>{try{let r=await fetch('data/'+id+'.json');if(!r.ok)throw Error();return await r.json()}catch{missing.push(id);return []}}));
+ const ids=[...subjects.map(s=>s.id),'e8a','e8b','e8c','e8d','pickA','pickB','pickC','pickD','teachA','teachB','teachC','teachD','lower','tasksA','tasksB','tasksC','plus8','tongji7','papers'];
+ const packed=window.zhiyuBootData?await window.zhiyuBootData:null;
+ if(packed&&ids.some(id=>!Object.hasOwn(packed,id)))throw Error('课程资源不完整');
+ icons();const all=packed?ids.map(id=>packed[id]):await Promise.all(ids.map(async id=>{try{let r=await fetch('data/'+id+'.json');if(!r.ok)throw Error();return await r.json()}catch{missing.push(id);return []}}));
  subjects.forEach((s,i)=>all[i].forEach(b=>addBook(b,s)));
  if(byId.has('tongji'))byId.get('tongji').title='高等数学 · 原章节概览';
  if(all.at(-2)?.chapters)addBook(all.at(-2),S('math'));ZPractice.init(...all.slice(subjects.length+12,-3));ZEighth.init(...all.slice(subjects.length,subjects.length+12));ZPractice.eighth(byId.get("tj8"),all.at(-3));setPapers(all.at(-1));
@@ -226,5 +233,6 @@ async function init(){
  else if(!blocked){try{normalize(data);if(!valid(data))throw Error()}catch{blocked=true;data=blank();warn('本机记录与当前版本不兼容，已暂停写入。请恢复之前的课程包，原记录仍在本机。')}}
  ZCampus.init();window.addEventListener('hashchange',route);route()
 }
-window.addEventListener('DOMContentLoaded',init)
+window.zhiyuStartApp=init;
+if(!window.zhiyuBootData)window.addEventListener('DOMContentLoaded',init);
 
